@@ -1,12 +1,12 @@
-# Go Todo
+# Go Todo App
 
 ![Go](https://img.shields.io/badge/Go-1.23-00ADD8)
 ![Fiber](https://img.shields.io/badge/Fiber-v2-00ACD7)
 ![React](https://img.shields.io/badge/React-19-61DAFB)
-![Vite](https://img.shields.io/badge/Vite-6-646CFF)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.7-3178C6)
+![Vite](https://img.shields.io/badge/Vite-6-646CFF)
 
-A fullstack Todo application with a Go backend using the Fiber web framework and a React frontend built with Vite and TypeScript. This project provides a simple CRUD API for managing tasks with an in-memory data store.
+A fullstack Todo application with a Go backend using the Fiber web framework and a React frontend built with Vite and TypeScript. This project provides a simple REST API for managing tasks with CRUD operations and an in-memory data store.
 
 ## Table of Contents
 
@@ -19,16 +19,14 @@ A fullstack Todo application with a Go backend using the Fiber web framework and
 - [Running the Project](#running-the-project)
 - [API Routes](#api-routes)
 - [Contributing](#contributing)
-- [License](#license)
 
 ## Features
 
-- Create new tasks with a name and description
-- View a list of all tasks
-- Mark tasks as completed
-- Delete tasks from the list
-- In-memory data storage (no database required)
-- Modern React frontend with hot module replacement
+- Create, read, update, and delete tasks
+- In-memory task storage (no database required)
+- RESTful API with JSON responses
+- Modern React frontend with TypeScript
+- Fast development with Vite HMR
 
 ## Tech Stack
 
@@ -38,9 +36,9 @@ A fullstack Todo application with a Go backend using the Fiber web framework and
 
 **Frontend:**
 - React 19
-- Vite 6
 - TypeScript 5.7
-- ESLint 9
+- Vite 6
+- Bun (package manager)
 
 ## Project Structure
 
@@ -73,8 +71,8 @@ GoTodo/
 ## Prerequisites
 
 - Go 1.23 or higher
-- Node.js 18 or higher
-- npm or yarn
+- Bun (for frontend package management)
+- Node.js 18+ (if not using Bun)
 
 ## Installation and Setup
 
@@ -93,7 +91,9 @@ GoTodo/
 3. Install frontend dependencies:
    ```bash
    cd ../frontend
-   npm install
+   bun install
+   # or if using npm:
+   # npm install
    ```
 
 ## Running the Project
@@ -109,101 +109,93 @@ The backend server will start on `http://localhost:3001`.
 
 ### Start the Frontend Development Server
 
-In a new terminal:
+In a separate terminal:
 
 ```bash
 cd frontend
-npm run dev
+bun run dev
+# or if using npm:
+# npm run dev
 ```
 
-The frontend development server will start on `http://localhost:5173` (default Vite port).
+The frontend will be available at `http://localhost:5173` (default Vite port).
 
-### Build the Frontend for Production
+### Frontend Scripts
 
-```bash
-cd frontend
-npm run build
-```
-
-### Preview the Production Build
-
-```bash
-cd frontend
-npm run preview
-```
+| Command | Description |
+|---------|-------------|
+| `bun run dev` | Start development server with HMR |
+| `bun run build` | Build for production |
+| `bun run preview` | Preview production build |
+| `bun run lint` | Run ESLint |
 
 ## API Routes
 
 The backend provides the following REST API endpoints:
 
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| GET | `/` | Health check - returns "Hello, World!" |
-| POST | `/add` | Create a new task |
-| GET | `/list` | Get all tasks |
-| PUT | `/update/:id` | Mark a task as completed |
-| DELETE | `/delete/:id` | Delete a task |
+### `GET /`
+Returns a simple "Hello, World!" message.
 
-### Request/Response Examples
+### `POST /add`
+Add a new task.
 
-**POST /add**
+**Request Body:**
 ```json
 {
-  "name": "John Doe",
-  "message": "Buy groceries"
+  "name": "string",
+  "message": "string"
 }
 ```
 
 **Response:**
 ```json
 {
-  "data": [
-    {
-      "id": 123,
-      "name": "John Doe",
-      "task": "Buy groceries",
-      "completed": false
-    }
-  ],
+  "data": [/* array of all tasks */],
   "message": "Task Added Successfully"
 }
 ```
 
-**GET /list**
+### `GET /list`
+Retrieve all tasks.
+
+**Response:**
 ```json
 {
-  "data": [
-    {
-      "id": 123,
-      "name": "John Doe",
-      "task": "Buy groceries",
-      "completed": false
-    }
-  ],
+  "data": [/* array of all tasks */],
   "message": "List of Tasks"
 }
 ```
 
-**PUT /update/:id**
+### `PUT /update/:id`
+Mark a task as completed by its ID.
+
+**Response:**
 ```json
 {
-  "data": [
-    {
-      "id": 123,
-      "name": "John Doe",
-      "task": "Buy groceries",
-      "completed": true
-    }
-  ],
+  "data": [/* updated array of tasks */],
   "message": "Task Updated Successfully"
 }
 ```
 
-**DELETE /delete/:id**
+### `DELETE /delete/:id`
+Delete a task by its ID.
+
+**Response:**
 ```json
 {
-  "data": [],
+  "data": [/* remaining tasks */],
   "message": "Task Deleted Successfully"
+}
+```
+
+### Task Object Structure
+
+```json
+{
+  "id": 123,
+  "name": "string",
+  "task": "string",
+  "completed": false
 }
 ```
 
@@ -216,7 +208,3 @@ Contributions are welcome! Please feel free to submit a Pull Request.
 3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
 4. Push to the branch (`git push origin feature/AmazingFeature`)
 5. Open a Pull Request
-
-## License
-
-This project is licensed under the MIT License - see the LICENSE file for details.
